@@ -303,3 +303,4 @@ C:/Users/daniel.barbosa/Desktop/Pessoal/TCC/Projeto/LineaPCP/LineaPCP/obj/Debug/
 /Users/anacristinavito/Downloads/Projeto/LineaPCP/LineaPCP/obj/Debug/net8.0/LineaPCP.pdb
 /Users/anacristinavito/Downloads/Projeto/LineaPCP/LineaPCP/obj/Debug/net8.0/LineaPCP.genruntimeconfig.cache
 /Users/anacristinavito/Downloads/Projeto/LineaPCP/LineaPCP/obj/Debug/net8.0/ref/LineaPCP.dll
+/Users/anacristinavito/Downloads/Projeto/LineaPCP/LineaPCP/obj/Debug/net8.0/LineaPCP.sourcelink.json

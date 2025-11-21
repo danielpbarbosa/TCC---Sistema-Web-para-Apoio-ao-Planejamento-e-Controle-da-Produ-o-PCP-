@@ -552,6 +552,54 @@ app.MapGet("/api/mao-obra/{numero}", async (string numero, PcpDbContext db) =>
 
     return Results.Ok(resultado);
 });
+app.MapGet("/api/erp/export", async (PcpDbContext db) =>
+{
+    var produtos = await db.Produtos.ToListAsync();
+    var materiais = await db.Materiais.ToListAsync();
+    var ordens    = await db.OrdensProducao.ToListAsync();
+
+    var payload = new
+    {
+        exportadoEm = DateTime.UtcNow,
+        produtos,
+        materiais,
+        ordens
+    };
+
+    return Results.Ok(payload);
+})
+.WithSummary("Exporta dados para integração com ERP")
+.WithDescription("Simula integração exportando produtos, materiais e ordens em formato JSON estruturado.");
+
+app.MapPost("/api/erp/import", async (ImportacaoErpDto dto, PcpDbContext db) =>
+{
+    if (dto.Produtos != null)
+    {
+        foreach (var p in dto.Produtos)
+        {
+            var existe = await db.Produtos.FirstOrDefaultAsync(x => x.Codigo == p.Codigo);
+            if (existe == null)
+                db.Produtos.Add(p); // cadastra novo
+        }
+    }
+
+    if (dto.Materiais != null)
+    {
+        foreach (var m in dto.Materiais)
+        {
+            var existe = await db.Materiais.FirstOrDefaultAsync(x => x.Codigo == m.Codigo);
+            if (existe == null)
+                db.Materiais.Add(m);
+        }
+    }
+
+    await db.SaveChangesAsync();
+
+    return Results.Ok(new { mensagem = "Importação concluída com sucesso." });
+})
+.WithSummary("Importa dados enviados por um ERP externo")
+.WithDescription("Integração simulada para registro de produtos e materiais enviados pelo ERP.");
+
 
 
 app.Run();
