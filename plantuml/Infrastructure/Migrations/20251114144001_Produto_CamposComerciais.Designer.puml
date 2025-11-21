@@ -1,0 +1,4 @@
+@startuml
+class Produto_CamposComerciais <<partial>> {
+}
+@enduml

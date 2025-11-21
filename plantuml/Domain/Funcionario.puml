@@ -1,0 +1,8 @@
+@startuml Funcionario
+class Funcionario {
+    + Id     : Guid
+    + Nome   : string <<get>> <<set>>
+    + Funcao : string <<get>> <<set>>
+    + Ativo  : bool   <<get>> <<set>> = true
+}
+@enduml

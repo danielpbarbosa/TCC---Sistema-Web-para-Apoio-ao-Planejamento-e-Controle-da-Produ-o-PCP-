@@ -1,0 +1,13 @@
+@startuml Produto
+class Produto {
+    + Id            : Guid
+    + Codigo        : string  <<get>> <<set>>
+    + Nome          : string  <<get>> <<set>>
+    + Unidade       : string  <<get>> <<set>> = "UN"
+    + Categoria     : string? <<get>> <<set>>
+    + Descricao     : string? <<get>> <<set>>
+    + CustoEstimado : decimal? <<get>> <<set>>
+    + ValorVenda    : decimal? <<get>> <<set>>
+    + Ativo         : bool    <<get>> <<set>> = true
+}
+@enduml

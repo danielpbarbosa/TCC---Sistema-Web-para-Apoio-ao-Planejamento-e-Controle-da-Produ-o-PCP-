@@ -1,0 +1,26 @@
+@startuml OrdemProducao
+enum StatusOrdemProducao {
+    Planejada        = 1
+    Liberada         = 2
+    MateriaisBaixados = 3
+    Finalizada       = 4
+    Cancelada        = 9
+}
+
+class OrdemProducao {
+    + Id                 : Guid
+    + ProdutoId          : Guid
+    + Numero             : string  <<get>> <<set>>
+    + Quantidade         : decimal <<get>> <<set>>
+    + Observacoes        : string? <<get>> <<set>>
+    + Status             : StatusOrdemProducao
+    + CriadaEm           : DateTime
+    + LiberadaEm         : DateTime
+    + MateriaisBaixadosEm: DateTime
+    + FinalizadaEm       : DateTime
+}
+
+class Produto
+
+OrdemProducao --> Produto : Produto
+@enduml

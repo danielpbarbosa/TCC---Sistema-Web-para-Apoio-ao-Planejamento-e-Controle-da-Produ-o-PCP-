@@ -1,0 +1,20 @@
+@startuml MovimentoEstoque
+enum TipoMovimentoEstoque {
+    Entrada = 1
+    Consumo = 2
+}
+
+class MovimentoEstoque {
+    + Id         : Guid
+    + MaterialId : Guid
+    + Tipo       : TipoMovimentoEstoque
+    + Quantidade : decimal <<get>> <<set>>
+    + Motivo     : string? <<get>> <<set>>
+    + NumeroOP   : string? <<get>> <<set>>
+    + Em         : DateTime
+}
+
+class Material
+
+MovimentoEstoque --> Material : Material
+@enduml

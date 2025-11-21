@@ -1,0 +1,8 @@
+@startuml
+class MovimentoConsumoDto <<sealed>> {
+    + CodigoMaterial : string <<get>> <<set>>
+    + Quantidade : decimal <<get>> <<set>>
+    + Motivo : string? <<get>> <<set>>
+    + NumeroOP : string? <<get>> <<set>>
+}
+@enduml

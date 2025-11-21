@@ -1,0 +1,14 @@
+@startuml ListaMateriais
+class ListaMateriais {
+    + Id                  : Guid
+    + ProdutoId           : Guid
+    + MaterialId          : Guid
+    + QuantidadePorUnidade : decimal <<get>> <<set>>
+}
+
+class Produto
+class Material
+
+ListaMateriais --> Produto  : Produto
+ListaMateriais --> Material : Material
+@enduml

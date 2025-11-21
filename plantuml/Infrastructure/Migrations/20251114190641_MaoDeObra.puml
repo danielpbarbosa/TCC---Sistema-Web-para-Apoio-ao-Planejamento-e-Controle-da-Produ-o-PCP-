@@ -1,0 +1,5 @@
+@startuml
+class MaoDeObra <<partial>> {
+}
+Migration <|-- MaoDeObra
+@enduml

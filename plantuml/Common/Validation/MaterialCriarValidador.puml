@@ -1,0 +1,8 @@
+@startuml
+class MaterialCriarValidador {
+    + MaterialCriarValidador()
+}
+class "AbstractValidator`1"<T> {
+}
+"AbstractValidator`1" "<MaterialCriarDto>" <|-- MaterialCriarValidador
+@enduml

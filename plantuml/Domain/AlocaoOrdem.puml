@@ -1,0 +1,14 @@
+@startuml AlocacaoOrdem
+class AlocacaoOrdem {
+    + Id : Guid
+    + OrdemProducaoId : Guid
+    + FuncionarioId : Guid
+    + AlocadoEm : DateTime
+}
+
+class Funcionario
+class OrdemProducao
+
+AlocacaoOrdem --> Funcionario   : Funcionario
+AlocacaoOrdem --> OrdemProducao : Ordem
+@enduml

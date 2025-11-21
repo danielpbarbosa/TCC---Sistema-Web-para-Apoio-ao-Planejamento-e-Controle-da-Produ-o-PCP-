@@ -1,0 +1,15 @@
+@startuml
+class PcpDbContext {
+    + PcpDbContext(options:DbContextOptions<PcpDbContext>)
+}
+class "DbSet`1"<T> {
+}
+DbContext <|-- PcpDbContext
+PcpDbContext --> "Produtos<Produto>" "DbSet`1"
+PcpDbContext --> "Materiais<Material>" "DbSet`1"
+PcpDbContext --> "MovimentosEstoque<MovimentoEstoque>" "DbSet`1"
+PcpDbContext --> "ListasMateriais<ListaMateriais>" "DbSet`1"
+PcpDbContext --> "OrdensProducao<OrdemProducao>" "DbSet`1"
+PcpDbContext --> "Funcionarios<Funcionario>" "DbSet`1"
+PcpDbContext --> "AlocacoesOrdem<AlocacaoOrdem>" "DbSet`1"
+@enduml

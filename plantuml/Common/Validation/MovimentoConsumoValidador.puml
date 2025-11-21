@@ -1,0 +1,8 @@
+@startuml
+class MovimentoConsumoValidador {
+    + MovimentoConsumoValidador()
+}
+class "AbstractValidator`1"<T> {
+}
+"AbstractValidator`1" "<MovimentoConsumoDto>" <|-- MovimentoConsumoValidador
+@enduml

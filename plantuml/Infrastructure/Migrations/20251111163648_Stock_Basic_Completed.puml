@@ -1,0 +1,5 @@
+@startuml
+class Stock_Basic_Completed <<partial>> {
+}
+Migration <|-- Stock_Basic_Completed
+@enduml

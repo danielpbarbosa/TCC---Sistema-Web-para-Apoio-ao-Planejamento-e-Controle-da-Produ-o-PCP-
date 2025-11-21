@@ -1,0 +1,8 @@
+@startuml
+class AlocarFuncionarioValidador {
+    + AlocarFuncionarioValidador()
+}
+class "AbstractValidator`1"<T> {
+}
+"AbstractValidator`1" "<AlocarFuncionarioDto>" <|-- AlocarFuncionarioValidador
+@enduml

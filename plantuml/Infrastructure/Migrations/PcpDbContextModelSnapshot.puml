@@ -1,0 +1,5 @@
+@startuml
+class PcpDbContextModelSnapshot <<partial>> {
+}
+ModelSnapshot <|-- PcpDbContextModelSnapshot
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+class DashboardOrdemStatusDto <<sealed>> {
+    + Status : string <<get>> <<set>>
+    + Quantidade : int <<get>> <<set>>
+}
+class DashboardMaterialCriticoDto <<sealed>> {
+    + Codigo : string <<get>> <<set>>
+    + Descricao : string <<get>> <<set>>
+    + Unidade : string <<get>> <<set>>
+    + EstoqueMinimo : decimal <<get>> <<set>>
+    + SaldoAtual : decimal <<get>> <<set>>
+}
+class DashboardResumoDto <<sealed>> {
+    + TotalProdutosAtivos : int <<get>> <<set>>
+    + TotalMateriaisAtivos : int <<get>> <<set>>
+    + TotalOrdens : int <<get>> <<set>>
+    + MateriaisAbaixoMinimo : int <<get>> <<set>>
+}
+class "List`1"<T> {
+}
+DashboardResumoDto o-> "OrdensPorStatus<DashboardOrdemStatusDto>" "List`1"
+DashboardResumoDto o-> "MateriaisCriticos<DashboardMaterialCriticoDto>" "List`1"
+@enduml

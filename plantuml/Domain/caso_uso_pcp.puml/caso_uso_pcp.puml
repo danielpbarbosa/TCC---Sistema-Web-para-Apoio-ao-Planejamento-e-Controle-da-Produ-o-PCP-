@@ -1,0 +1,57 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Administrador" as Admin
+actor "Supervisor PCP" as Sup
+actor "Operador Producao" as Op
+actor "Almoxarifado" as Almox
+
+rectangle "Sistema PCP" {
+
+  (Autenticar-se no sistema) as UC_Login
+
+  (Gerenciar Usuarios) as UC_Usuarios
+  (Gerenciar Produtos) as UC_Produtos
+  (Gerenciar Materiais) as UC_Materiais
+  (Gerenciar Lista de Materiais) as UC_ListaMateriais
+
+  (Planejar Ordem de Producao) as UC_PlanejarOP
+  (Liberar Ordem de Producao) as UC_LiberarOP
+  (Acompanhar Status da OP) as UC_StatusOP
+  (Alocar Funcionarios a OP) as UC_AlocarFunc
+
+  (Registrar Movimentos de Estoque) as UC_MovEstoque
+  (Baixar Materiais para OP) as UC_BaixarMateriais
+
+  (Emitir Relatorios de Producao e Consumo) as UC_Relatorios
+}
+
+Admin --> UC_Login
+Sup   --> UC_Login
+Op    --> UC_Login
+Almox --> UC_Login
+
+Admin --> UC_Usuarios
+Admin --> UC_Produtos
+Admin --> UC_Materiais
+Admin --> UC_ListaMateriais
+
+Sup --> UC_PlanejarOP
+Sup --> UC_LiberarOP
+Sup --> UC_StatusOP
+Sup --> UC_AlocarFunc
+Sup --> UC_Relatorios
+
+Op --> UC_StatusOP
+Op --> UC_AlocarFunc
+
+Almox --> UC_MovEstoque
+Almox --> UC_BaixarMateriais
+Sup   --> UC_MovEstoque
+
+UC_PlanejarOP --> UC_ListaMateriais : <<include>>
+UC_BaixarMateriais --> UC_MovEstoque : <<include>>
+
+@enduml

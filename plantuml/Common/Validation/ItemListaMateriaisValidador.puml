@@ -1,0 +1,8 @@
+@startuml
+class ItemListaMateriaisValidador {
+    + ItemListaMateriaisValidador()
+}
+class "AbstractValidator`1"<T> {
+}
+"AbstractValidator`1" "<ItemListaMateriaisDto>" <|-- ItemListaMateriaisValidador
+@enduml

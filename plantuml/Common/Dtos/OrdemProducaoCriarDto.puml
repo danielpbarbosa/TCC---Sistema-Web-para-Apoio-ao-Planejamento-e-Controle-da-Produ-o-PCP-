@@ -1,0 +1,8 @@
+@startuml
+class OrdemProducaoCriarDto <<sealed>> {
+    + Numero : string <<get>> <<set>>
+    + CodigoProduto : string <<get>> <<set>>
+    + Quantidade : decimal <<get>> <<set>>
+    + Observacoes : string? <<get>> <<set>>
+}
+@enduml

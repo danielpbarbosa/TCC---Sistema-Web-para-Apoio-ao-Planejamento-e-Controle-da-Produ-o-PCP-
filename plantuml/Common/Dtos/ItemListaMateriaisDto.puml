@@ -1,0 +1,7 @@
+@startuml
+class ItemListaMateriaisDto <<sealed>> {
+    + CodigoProduto : string <<get>> <<set>>
+    + CodigoMaterial : string <<get>> <<set>>
+    + QuantidadePorUnidade : decimal <<get>> <<set>>
+}
+@enduml

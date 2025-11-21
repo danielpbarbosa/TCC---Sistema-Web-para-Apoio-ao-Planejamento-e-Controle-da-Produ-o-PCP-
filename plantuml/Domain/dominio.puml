@@ -1,0 +1,63 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Administrador" as Admin
+actor "Supervisor PCP" as Sup
+actor "Operador Produção" as Op
+actor "Almoxarifado" as Almox
+
+rectangle "Sistema PCP" {
+
+  (Autenticar-se no sistema) as UC_Login
+
+  (Gerenciar Usuários\n(Funcionários)) as UC_Usuarios
+  (Gerenciar Produtos) as UC_Produtos
+  (Gerenciar Materiais) as UC_Materiais
+  (Gerenciar Lista de Materiais\n(BOM do Produto)) as UC_ListaMateriais
+
+  (Planejar Ordem de Produção) as UC_PlanejarOP
+  (Liberar Ordem de Produção) as UC_LiberarOP
+  (Acompanhar Status da OP) as UC_StatusOP
+  (Alocar Funcionários à OP) as UC_AlocarFunc
+
+  (Registrar Movimentos de Estoque) as UC_MovEstoque
+  (Baixar Materiais para OP) as UC_BaixarMateriais
+
+  (Emitir Relatórios de Produção\n e Consumo de Materiais) as UC_Relatorios
+}
+
+' --- Relação com Login (opcional, se quiser deixar claro)
+Admin --> UC_Login
+Sup   --> UC_Login
+Op    --> UC_Login
+Almox --> UC_Login
+
+' --- Atores administrativos
+Admin --> UC_Usuarios
+Admin --> UC_Produtos
+Admin --> UC_Materiais
+Admin --> UC_ListaMateriais
+
+' --- Supervisor PCP
+Sup --> UC_PlanejarOP
+Sup --> UC_LiberarOP
+Sup --> UC_StatusOP
+Sup --> UC_AlocarFunc
+Sup --> UC_Relatorios
+
+' --- Operador de Produção
+Op --> UC_StatusOP
+Op --> UC_AlocarFunc
+
+' --- Almoxarifado / Estoque
+Almox --> UC_MovEstoque
+Almox --> UC_BaixarMateriais
+Sup   --> UC_MovEstoque  ' supervisor também pode registrar/ajustar
+
+' --- Inclusões / Extensões entre casos de uso (opcional)
+UC_PlanejarOP --> UC_ListaMateriais : <<include>>
+UC_BaixarMateriais --> UC_MovEstoque : <<include>>
+
+@enduml

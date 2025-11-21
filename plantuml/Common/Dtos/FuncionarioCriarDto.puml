@@ -1,0 +1,6 @@
+@startuml
+class FuncionarioCriarDto <<sealed>> {
+    + Nome : string <<get>> <<set>>
+    + Funcao : string <<get>> <<set>>
+}
+@enduml

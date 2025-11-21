@@ -1,0 +1,8 @@
+@startuml
+class OrdemProducaoCriarValidador {
+    + OrdemProducaoCriarValidador()
+}
+class "AbstractValidator`1"<T> {
+}
+"AbstractValidator`1" "<OrdemProducaoCriarDto>" <|-- OrdemProducaoCriarValidador
+@enduml

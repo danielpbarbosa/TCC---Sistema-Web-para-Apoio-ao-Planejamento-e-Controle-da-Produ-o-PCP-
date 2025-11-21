@@ -1,0 +1,10 @@
+@startuml Material
+class Material {
+    + Id            : Guid
+    + Codigo        : string  <<get>> <<set>>
+    + Descricao     : string  <<get>> <<set>>
+    + Unidade       : string  <<get>> <<set>> = "UN"
+    + EstoqueMinimo : decimal <<get>> <<set>> = 0
+    + Ativo         : bool    <<get>> <<set>> = true
+}
+@enduml

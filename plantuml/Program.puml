@@ -1,0 +1,16 @@
+@startuml
+class "AddDbContext`1"<T> {
+}
+class "AddScoped`2"<T1,T2> {
+}
+class "IValidator`1"<T> {
+}
+class "Task`1"<T> {
+}
+class "IQueryable`1"<T> {
+}
+class "TryParse`1"<T> {
+}
+class "IEnumerable`1"<T> {
+}
+@enduml

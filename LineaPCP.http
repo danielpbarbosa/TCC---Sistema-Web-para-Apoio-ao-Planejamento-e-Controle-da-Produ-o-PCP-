@@ -1,0 +1,6 @@
+@LineaPCP_HostAddress = http://localhost:5199
+
+GET {{LineaPCP_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

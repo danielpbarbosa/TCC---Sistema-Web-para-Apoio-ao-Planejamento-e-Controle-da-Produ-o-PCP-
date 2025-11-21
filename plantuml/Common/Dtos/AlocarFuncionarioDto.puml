@@ -1,0 +1,6 @@
+@startuml
+class AlocarFuncionarioDto <<sealed>> {
+    + NumeroOP : string <<get>> <<set>>
+}
+AlocarFuncionarioDto --> "FuncionarioId" Guid
+@enduml

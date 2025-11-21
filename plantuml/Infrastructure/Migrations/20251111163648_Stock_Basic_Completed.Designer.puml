@@ -1,0 +1,4 @@
+@startuml
+class Stock_Basic_Completed <<partial>> {
+}
+@enduml

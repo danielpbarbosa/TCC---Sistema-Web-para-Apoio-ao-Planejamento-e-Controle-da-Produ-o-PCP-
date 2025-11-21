@@ -1,0 +1,5 @@
+@startuml
+class Produto_CamposComerciais <<partial>> {
+}
+Migration <|-- Produto_CamposComerciais
+@enduml
